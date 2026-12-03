@@ -5,75 +5,1008 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Raghav Girgaonkar</title>
+    <meta name="description"
+        content="Raghav Girgaonkar — Doctoral Candidate in Physics at the University of Wisconsin-Milwaukee, working on radio transients and time-domain astronomy.">
+    <meta name="theme-color" content="#010326">
+    <meta property="og:title" content="Raghav Girgaonkar">
+    <meta property="og:description" content="Doctoral Candidate in Physics | UWM. Radio transients, pulsars, SETI and gravitational-wave data analysis.">
+    <meta property="og:image" content="images/raghav_2.png">
+    <link rel="icon"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23010326'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%239f95e5'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%239f95e5' stroke-opacity='.4'/%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Source+Code+Pro:wght@400;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Source+Code+Pro:wght@400;600;700&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        :root {
+            --bg: #010326;
+            --surface: rgba(6, 9, 48, 0.72);
+            --surface-solid: #060930;
+            --text: #f0f6fc;
+            --text-muted: #a4a8d1;
+            --accent: #9f95e5;
+            --accent-strong: #b9b1f5;
+            --border: #34385e;
+            --border-strong: #494d6d;
+
+            --c-pulsar: #58a6ff;
+            --c-supernova: #ffaa80;
+            --c-scintillator: #80d4ff;
+            --c-unknown: #d8b4fe;
+            --c-cosmic: #e8fbff;
+            --c-frb: #ffd84d;
+
+            --font-mono: 'Source Code Pro', ui-monospace, monospace;
+            --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+
+            --max-width: 1040px;
+            --nav-h: 60px;
+            --ease: cubic-bezier(.2, .7, .2, 1);
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: calc(var(--nav-h) + 16px);
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, .mono { font-family: var(--font-mono); }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            transition: color .2s;
+        }
+
+        a:hover { color: var(--accent-strong); }
+
+        p a {
+            text-decoration: underline;
+            text-decoration-color: rgba(159, 149, 229, .35);
+            text-underline-offset: 3px;
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 3px;
+            border-radius: 4px;
+        }
+
+        .skip-link {
+            position: absolute;
+            left: 1rem;
+            top: -100px;
+            z-index: 30000;
+            background: var(--accent);
+            color: var(--bg);
+            padding: .5rem 1rem;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        .skip-link:focus { top: 1rem; }
+
+        /* ---------- Sky ---------- */
+        .sky {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            pointer-events: none;
+            background-color: var(--bg);
+            background-image:
+                radial-gradient(circle at 100% 0%, rgba(159, 149, 229, .55) 0%, rgba(159, 149, 229, .08) 45%, transparent 75%),
+                radial-gradient(circle at 0% 100%, rgba(73, 77, 109, .35) 0%, transparent 50%);
+        }
+
+        .sky::before {
+            content: '';
+            position: absolute;
+            top: -20%;
+            right: -10%;
+            width: 80vw;
+            height: 80vw;
+            background: conic-gradient(from 220deg, transparent 0deg, rgba(88, 166, 255, .09) 20deg, transparent 40deg);
+            filter: blur(40px);
+            animation: beam 10s infinite alternate ease-in-out;
+        }
+
+        @keyframes beam {
+            from { opacity: .5; transform: rotate(-15deg) scale(1); }
+            to { opacity: .85; transform: rotate(-15deg) scale(1.1); }
+        }
+
+        #starfield {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* ---------- Hero ---------- */
+        .hero {
+            min-height: min(78vh, 680px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 5rem 1rem 3rem;
+            gap: .25rem;
+        }
+
+        .hero .eyebrow {
+            font-family: var(--font-mono);
+            font-size: .8rem;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: .75rem;
+        }
+
+        .hero .eyebrow::before {
+            content: '';
+            display: inline-block;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--c-pulsar);
+            box-shadow: 0 0 8px var(--c-pulsar);
+            margin-right: .6rem;
+            vertical-align: middle;
+            animation: pulse 1.2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: .3; }
+            12% { opacity: 1; }
+        }
+
+        .hero h1 {
+            font-size: clamp(2.1rem, 6.5vw, 3.75rem);
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+            background: linear-gradient(90deg, var(--accent), #fff 70%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero .subtitle {
+            font-family: var(--font-mono);
+            font-size: clamp(.95rem, 2.4vw, 1.2rem);
+            color: var(--text-muted);
+            margin: .75rem 0 1.75rem;
+        }
+
+        .contact-links {
+            display: flex;
+            gap: .75rem;
+            list-style: none;
+        }
+
+        .contact-links a {
+            display: grid;
+            place-items: center;
+            width: 46px;
+            height: 46px;
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .02);
+            transition: color .2s, background .2s, transform .2s var(--ease), border-color .2s;
+        }
+
+        .contact-links a:hover {
+            color: var(--text);
+            border-color: var(--accent);
+            background: rgba(159, 149, 229, .12);
+            transform: translateY(-2px);
+        }
+
+        .scroll-cue {
+            margin-top: 3rem;
+            color: var(--text-muted);
+            font-size: .85rem;
+            opacity: .7;
+            animation: bob 2.4s infinite ease-in-out;
+        }
+
+        @keyframes bob {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(6px); }
+        }
+
+        /* ---------- Nav ---------- */
+        .site-nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            height: var(--nav-h);
+            display: flex;
+            align-items: center;
+            background: rgba(1, 3, 38, .78);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .site-nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: .25rem;
+            width: 100%;
+            padding: 0 1rem;
+        }
+
+        .site-nav a {
+            display: block;
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: .95rem;
+            padding: .45rem .9rem;
+            border-radius: 999px;
+            transition: color .2s, background .2s;
+        }
+
+        .site-nav a:hover { color: var(--text); background: rgba(255, 255, 255, .07); }
+
+        .site-nav a[aria-current="true"] {
+            color: var(--text);
+            background: rgba(159, 149, 229, .16);
+        }
+
+        .site-nav .cv-btn {
+            margin-left: .5rem;
+            background: var(--accent);
+            color: var(--bg);
+            font-weight: 600;
+        }
+
+        .site-nav .cv-btn:hover { background: var(--accent-strong); color: var(--bg); }
+
+        /* ---------- Content ---------- */
+        main {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 1.5rem 2rem;
+        }
+
+        section {
+            padding: 5rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        section:last-of-type { border-bottom: none; }
+
+        h2 {
+            font-size: clamp(1.6rem, 4vw, 2rem);
+            margin-bottom: 1.25rem;
+            letter-spacing: -0.01em;
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 56px;
+            height: 3px;
+            margin-top: .5rem;
+            border-radius: 2px;
+            background: linear-gradient(90deg, var(--accent), transparent);
+        }
+
+        .section-intro {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            max-width: 60ch;
+        }
+
+        section p { max-width: 68ch; }
+        section p + p { margin-top: 1rem; }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 3.5rem;
+            align-items: center;
+        }
+
+        .about-text p { font-size: 1.05rem; }
+
+        .profile-photo {
+            display: block;
+            width: 100%;
+            max-width: 340px;
+            height: auto;
+            aspect-ratio: 1 / 1.1;
+            object-fit: cover;
+            margin: 0 auto;
+            border-radius: 16px;
+            border: 1px solid var(--border-strong);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, .5), 0 0 0 6px rgba(159, 149, 229, .06);
+        }
+
+        .hint {
+            display: flex;
+            gap: .75rem;
+            align-items: flex-start;
+            margin-bottom: 2rem;
+            padding: .9rem 1.1rem;
+            font-family: var(--font-mono);
+            font-size: .85rem;
+            line-height: 1.55;
+            color: #ffe27a;
+            background: rgba(255, 215, 0, .05);
+            border: 1px solid rgba(255, 215, 0, .2);
+            border-radius: 12px;
+            max-width: 68ch;
+        }
+
+        .hint i { margin-top: .2rem; }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 1.25rem;
+            margin-top: 2rem;
+        }
+
+        .card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            padding: 1.75rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            color: var(--text);
+            overflow: hidden;
+            transition: transform .3s var(--ease), border-color .3s, box-shadow .3s;
+            isolation: isolate;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background: radial-gradient(400px circle at var(--mx, 50%) var(--my, 0%), rgba(159, 149, 229, .14), transparent 45%);
+            opacity: 0;
+            transition: opacity .3s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(159, 149, 229, .6);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, .4);
+        }
+
+        .card:hover::before { opacity: 1; }
+
+        .card-icon {
+            display: grid;
+            place-items: center;
+            width: 44px;
+            height: 44px;
+            margin-bottom: 1.1rem;
+            font-size: 1.2rem;
+            color: var(--accent);
+            background: rgba(159, 149, 229, .1);
+            border: 1px solid rgba(159, 149, 229, .25);
+            border-radius: 10px;
+        }
+
+        .card h3 { font-size: 1.1rem; line-height: 1.35; margin-bottom: .5rem; }
+        .card p { font-size: .95rem; color: var(--text-muted); }
+
+        .card .tag {
+            align-self: flex-start;
+            margin-bottom: .75rem;
+            font-family: var(--font-mono);
+            font-size: .7rem;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            padding: .15rem .55rem;
+            border-radius: 999px;
+            color: #8ff0b4;
+            background: rgba(143, 240, 180, .1);
+            border: 1px solid rgba(143, 240, 180, .3);
+        }
+
+        .link-card .card-arrow {
+            margin-top: auto;
+            padding-top: 1.25rem;
+            align-self: flex-end;
+            color: var(--text-muted);
+            transition: transform .3s var(--ease), color .3s;
+        }
+
+        .link-card:hover { color: var(--text); }
+        .link-card:hover h3 { color: var(--accent-strong); }
+        .link-card:hover .card-arrow { transform: translateX(5px); color: var(--accent); }
+
+        footer {
+            text-align: center;
+            padding: 2rem 1rem;
+            color: var(--text-muted);
+            font-size: .85rem;
+            border-top: 1px solid var(--border);
+            background: rgba(1, 3, 38, .6);
+        }
+
+        /* Scroll reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity .8s var(--ease), transform .8s var(--ease);
+        }
+
+        .reveal.visible { opacity: 1; transform: none; }
+
+        /* ---------- Transients ---------- */
+        .transient-layer {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .transient {
+            position: absolute;
+            width: 44px;
+            height: 44px;
+            margin: -22px 0 0 -22px;
+            display: grid;
+            place-items: center;
+            background: none;
+            border: 0;
+            border-radius: 50%;
+            cursor: crosshair;
+            pointer-events: auto;
+            transition: opacity .6s;
+        }
+
+        .transient.fading { opacity: 0; pointer-events: none; }
+
+        .transient .core {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #fff;
+            color: var(--c);
+            box-shadow: 0 0 10px var(--c), 0 0 22px var(--c);
+            transition: width .2s, height .2s;
+        }
+
+        .transient::after {
+            /* Targeting reticle shown on hover/active */
+            content: '';
+            position: absolute;
+            inset: 4px;
+            border-radius: 50%;
+            border: 1px dashed var(--c);
+            opacity: 0;
+            transform: scale(.6) rotate(0deg);
+            transition: opacity .2s, transform .3s var(--ease);
+        }
+
+        .transient:hover::after,
+        .transient.active::after,
+        .transient:focus-visible::after {
+            opacity: .8;
+            transform: scale(1) rotate(45deg);
+        }
+
+        .transient:focus-visible { outline: none; }
+
+        .transient:hover .core,
+        .transient.active .core { width: 10px; height: 10px; }
+
+        .transient:hover .core,
+        .transient.active .core,
+        .transient:hover .core::before,
+        .transient.active .core::before { animation-play-state: paused !important; }
+
+        .t-pulsar { --c: var(--c-pulsar); }
+        .t-pulsar .core { animation: blink var(--period, .8s) infinite; }
+
+        .t-supernova { --c: var(--c-supernova); }
+        .t-supernova .core { background: #ffd2bb; animation: supernova 11s forwards ease-out; }
+
+        .t-scintillator { --c: var(--c-scintillator); }
+        .t-scintillator .core { background: #c9efff; animation: scint var(--period, .4s) infinite linear; }
+
+        .t-unknown { --c: var(--c-unknown); }
+        .t-unknown .core { background: #efe0ff; animation: glitch .45s infinite steps(3); }
+
+        .t-cosmic { --c: var(--c-cosmic); }
+        .t-cosmic .core { background: transparent; box-shadow: none; position: relative; }
+
+        .t-cosmic .core::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 84px;
+            height: 2px;
+            margin: -1px 0 0 -42px;
+            border-radius: 2px;
+            background: linear-gradient(90deg, transparent, #fff 40%, #fff 60%, transparent);
+            box-shadow: 0 0 12px #fff, 0 0 26px #a5f3fc;
+            transform: rotate(var(--rot, 35deg));
+            animation: streak 5s forwards;
+        }
+
+        .transient.caught .core {
+            animation: none !important;
+        }
+
+        .transient.caught::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            border: 2px solid var(--c);
+            animation: ring .7s forwards var(--ease);
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: .15; transform: scale(.7); }
+            8% { opacity: 1; transform: scale(1.35); }
+            30% { opacity: .35; transform: scale(.9); }
+        }
+
+        @keyframes supernova {
+            0% { opacity: 0; transform: scale(0); }
+            4% { opacity: 1; transform: scale(3.2); }
+            20% { opacity: 1; transform: scale(2); }
+            100% { opacity: .1; transform: scale(.8); }
+        }
+
+        @keyframes scint {
+            0% { opacity: 1; transform: scale(1); }
+            10% { opacity: .2; transform: scale(.8); }
+            25% { opacity: .8; transform: scale(1.1); }
+            40% { opacity: .1; transform: scale(.6); }
+            50% { opacity: 1; transform: scale(1.2); }
+            65% { opacity: .3; transform: scale(.9); }
+            80% { opacity: .9; transform: scale(1.1); }
+            100% { opacity: .2; transform: scale(.7); }
+        }
+
+        @keyframes glitch {
+            0% { opacity: 1; transform: none; }
+            20% { opacity: .3; transform: scale(.8) translate(2px, -1px); }
+            40% { opacity: .9; transform: scale(1.1) translate(-2px, 2px); }
+            60% { opacity: .1; transform: scale(.9); }
+            80% { opacity: 1; transform: translate(1px, 1px); }
+            100% { opacity: .4; transform: none; }
+        }
+
+        @keyframes streak {
+            0% { opacity: 0; transform: rotate(var(--rot)) scaleX(.1); }
+            6% { opacity: 1; transform: rotate(var(--rot)) scaleX(1); }
+            100% { opacity: .15; transform: rotate(var(--rot)) scaleX(1) translateX(18px); }
+        }
+
+        @keyframes ring {
+            from { transform: scale(.3); opacity: 1; }
+            to { transform: scale(2.2); opacity: 0; }
+        }
+
+        /* Shared detection panel (one element, positioned by JS, clamped to viewport) */
+        .detect-panel {
+            position: fixed;
+            z-index: 20000;
+            width: 232px;
+            padding: .85rem .95rem .9rem;
+            font-family: var(--font-mono);
+            font-size: .75rem;
+            line-height: 1.55;
+            color: #fff;
+            background: var(--surface-solid);
+            border: 1px solid var(--c, var(--accent));
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .7), 0 0 24px -8px var(--c, var(--accent));
+            opacity: 0;
+            transform: translateY(4px);
+            pointer-events: none;
+            transition: opacity .15s, transform .15s;
+        }
+
+        .detect-panel.open {
+            opacity: 1;
+            transform: none;
+            pointer-events: auto;
+        }
+
+        .detect-panel .dp-type {
+            display: flex;
+            align-items: center;
+            gap: .45rem;
+            font-weight: 700;
+            font-size: .8rem;
+            color: var(--c);
+            margin-bottom: .45rem;
+        }
+
+        .detect-panel .dp-type::before {
+            content: '';
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--c);
+            box-shadow: 0 0 8px var(--c);
+        }
+
+        .detect-panel dl {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: .1rem .75rem;
+        }
+
+        .detect-panel dt { color: var(--text-muted); }
+        .detect-panel dd { text-align: right; font-variant-numeric: tabular-nums; }
+
+        .detect-panel .dp-note {
+            margin-top: .5rem;
+            color: var(--text-muted);
+            font-size: .7rem;
+        }
+
+        .detect-panel button {
+            display: block;
+            width: 100%;
+            margin-top: .75rem;
+            padding: .4rem;
+            font: inherit;
+            font-weight: 600;
+            color: #fff;
+            background: rgba(255, 255, 255, .06);
+            border: 1px solid var(--c);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background .15s;
+        }
+
+        .detect-panel button:hover { background: rgba(255, 255, 255, .14); }
+        .detect-panel button:disabled { opacity: .6; cursor: default; }
+
+        .detect-life {
+            height: 2px;
+            margin-top: .6rem;
+            background: rgba(255, 255, 255, .1);
+            border-radius: 1px;
+            overflow: hidden;
+        }
+
+        .detect-life span {
+            display: block;
+            height: 100%;
+            background: var(--c);
+            transform-origin: left;
+        }
+
+        /* ---------- Ledger ---------- */
+        .ledger {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            z-index: 10000;
+            width: 300px;
+            max-height: min(70vh, 520px);
+            display: flex;
+            flex-direction: column;
+            font-family: var(--font-mono);
+            background: rgba(10, 13, 46, .9);
+            border: 1px solid var(--border-strong);
+            border-radius: 14px;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, .55);
+            transition: width .25s var(--ease);
+        }
+
+        .ledger-toggle {
+            display: flex;
+            align-items: center;
+            gap: .6rem;
+            width: 100%;
+            padding: .8rem 1rem;
+            font: inherit;
+            font-size: .82rem;
+            color: var(--text);
+            text-align: left;
+            background: none;
+            border: 0;
+            cursor: pointer;
+        }
+
+        .ledger-toggle .fa-satellite-dish { color: var(--accent); }
+
+        .ledger-toggle .count {
+            font-weight: 700;
+            color: var(--accent);
+            display: inline-block;
+        }
+
+        .ledger-toggle .count.bump { animation: bump .45s var(--ease); }
+
+        @keyframes bump {
+            40% { transform: scale(1.6); color: #fff; }
+        }
+
+        .ledger-toggle .chev {
+            margin-left: auto;
+            color: var(--text-muted);
+            transition: transform .25s;
+        }
+
+        .ledger.collapsed { width: auto; }
+        .ledger.collapsed .chev { transform: rotate(180deg); }
+        .ledger.collapsed .ledger-body { display: none; }
+
+        .ledger-body {
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .ledger-stats {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 2px;
+            padding: .6rem .75rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .ledger-stats div {
+            text-align: center;
+            font-size: .62rem;
+            color: var(--text-muted);
+            line-height: 1.3;
+        }
+
+        .ledger-stats b {
+            display: block;
+            font-size: .95rem;
+            color: var(--c);
+        }
+
+        .ledger-list {
+            list-style: none;
+            overflow-y: auto;
+            padding: .25rem .5rem;
+            flex: 1;
+            min-height: 0;
+            scrollbar-width: thin;
+            scrollbar-color: var(--border-strong) transparent;
+        }
+
+        .ledger-list li {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: .1rem .5rem;
+            padding: .45rem .4rem;
+            font-size: .75rem;
+            border-bottom: 1px solid rgba(52, 56, 94, .5);
+            animation: slideIn .35s var(--ease);
+        }
+
+        .ledger-list li:last-child { border-bottom: 0; }
+        .ledger-list .lt { color: var(--c); }
+        .ledger-list .ln { color: var(--text); }
+        .ledger-list .ltime { grid-row: span 2; align-self: center; color: var(--text-muted); font-size: .65rem; }
+
+        .ledger-empty {
+            padding: 1.25rem 1rem;
+            font-size: .75rem;
+            color: var(--text-muted);
+            text-align: center;
+        }
+
+        .ledger-foot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: .5rem 1rem;
+            font-size: .68rem;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border);
+        }
+
+        .ledger-foot button {
+            font: inherit;
+            color: var(--text-muted);
+            background: none;
+            border: 0;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        .ledger-foot button:hover { color: var(--text); }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-8px); }
+            to { opacity: 1; transform: none; }
+        }
+
+        .c-pulsar { --c: var(--c-pulsar); }
+        .c-supernova { --c: var(--c-supernova); }
+        .c-scintillator { --c: var(--c-scintillator); }
+        .c-unknown { --c: var(--c-unknown); }
+        .c-cosmic { --c: var(--c-cosmic); }
+        .c-frb { --c: var(--c-frb); }
+
+        /* FRB: a single brilliant flash, then a faint afterglow */
+        .t-frb { --c: var(--c-frb); }
+        .t-frb .core { background: #fff7d1; animation: frb 5s forwards ease-out; }
+
+        @keyframes frb {
+            0% { opacity: 0; transform: scale(0); }
+            3% { opacity: 1; transform: scale(4); box-shadow: 0 0 30px var(--c), 0 0 70px var(--c); }
+            10% { opacity: 1; transform: scale(1.2); }
+            100% { opacity: .25; transform: scale(.8); }
+        }
+
+        /* Reward: completion toast, aurora sweep and meteor shower */
+        .toast {
+            position: fixed;
+            top: calc(var(--nav-h) + 16px);
+            left: 50%;
+            z-index: 25000;
+            width: min(420px, calc(100vw - 32px));
+            padding: 1rem 1.2rem;
+            font-family: var(--font-mono);
+            font-size: .82rem;
+            color: var(--text);
+            background: var(--surface-solid);
+            border: 1px solid var(--c-frb);
+            border-radius: 12px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, .6), 0 0 40px -10px var(--c-frb);
+            transform: translate(-50%, -12px);
+            opacity: 0;
+            transition: opacity .4s, transform .4s var(--ease);
+        }
+
+        .toast.show { opacity: 1; transform: translate(-50%, 0); }
+        .toast strong { display: block; color: var(--c-frb); font-size: .95rem; margin-bottom: .25rem; }
+        .toast p { color: var(--text-muted); max-width: none; }
+
+        .aurora {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background:
+                radial-gradient(60% 40% at 30% 0%, rgba(80, 255, 180, .22), transparent 70%),
+                radial-gradient(50% 35% at 70% 5%, rgba(168, 85, 247, .25), transparent 70%);
+            animation: aurora 7s forwards ease-in-out;
+        }
+
+        @keyframes aurora {
+            0% { opacity: 0; transform: translateX(-8%); }
+            25% { opacity: 1; }
+            70% { opacity: .8; }
+            100% { opacity: 0; transform: translateX(8%); }
+        }
+
+        .meteor-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* ---------- Responsive ---------- */
+        @media (max-width: 860px) {
+            main { padding: 0 1.25rem 6rem; }
+            .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+            .about-image { order: -1; }
+            .profile-photo { max-width: 220px; aspect-ratio: 1; border-radius: 50%; }
+            section { padding: 3.5rem 0; }
+        }
+
+        @media (max-width: 560px) {
+            .site-nav a { padding: .4rem .6rem; font-size: .88rem; }
+            .site-nav .cv-btn { margin-left: .15rem; }
+            .ledger { right: 12px; bottom: 12px; left: 12px; width: auto; max-height: 55vh; }
+            .ledger.collapsed { left: auto; }
+            .hero { min-height: auto; padding-top: 4rem; }
+            .scroll-cue { display: none; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after {
+                animation-duration: .001ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .001ms !important;
+            }
+            .transient .core { opacity: 1 !important; transform: none !important; }
+            .t-cosmic .core::before { opacity: 1 !important; transform: rotate(var(--rot)) !important; }
+            .reveal { opacity: 1; transform: none; }
+        }
+    </style>
 </head>
 
 <body>
-    <div class="cosmic-background"></div>
-    <div class="pulsar-container"></div>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-    <!-- Transient Ledger -->
-    <div class="ledger-container">
-        <div class="ledger-header">
-            <h3>Transients Detected: <span id="total-count">0</span></h3>
-            <button id="minimize-ledger" title="Minimize/Maximize"><i class="fas fa-minus"></i></button>
-        </div>
-        <div class="ledger-body">
-            <table id="ledger-table">
-                <thead>
-                    <tr>
-                        <th>Type</th>
-                        <th>Name</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <!-- Rows added via JS -->
-                </tbody>
-            </table>
-        </div>
-    </div>
-    <div class="hero-content">
+    <div class="sky" aria-hidden="true"></div>
+    <canvas id="starfield" aria-hidden="true"></canvas>
+    <div class="transient-layer" id="transient-layer"></div>
 
+    <header class="hero">
+        <p class="eyebrow">Radio transients · time-domain astronomy</p>
         <h1>Raghav Girgaonkar</h1>
         <p class="subtitle">Doctoral Candidate in Physics | UWM</p>
-        <div class="contact-links">
-            <a href="mailto:raghav.girgaonkar@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
-            <a href="https://github.com/RaghavGirgaonkar" target="_blank" title="GitHub"><i
-                    class="fab fa-github"></i></a>
-            <a href="https://www.researchgate.net/profile/Raghav-Girgaonkar" target="_blank" title="ResearchGate"><i
-                    class="fab fa-researchgate"></i></a>
-            <a href="https://www.linkedin.com/in/raghav-girgaonkar/" target="_blank" title="LinkedIn"><i
-                    class="fab fa-linkedin"></i></a>
-        </div>
-    </div>
+        <ul class="contact-links">
+            <li><a href="mailto:raghav.girgaonkar@gmail.com" aria-label="Email" title="Email"><i
+                        class="fas fa-envelope" aria-hidden="true"></i></a></li>
+            <li><a href="https://github.com/RaghavGirgaonkar" target="_blank" rel="noopener" aria-label="GitHub"
+                    title="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a></li>
+            <li><a href="https://www.researchgate.net/profile/Raghav-Girgaonkar" target="_blank" rel="noopener"
+                    aria-label="ResearchGate" title="ResearchGate"><i class="fab fa-researchgate"
+                        aria-hidden="true"></i></a></li>
+            <li><a href="https://www.linkedin.com/in/raghav-girgaonkar/" target="_blank" rel="noopener"
+                    aria-label="LinkedIn" title="LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i></a></li>
+        </ul>
+        <a class="scroll-cue" href="#about" aria-label="Scroll to About">scroll <i class="fas fa-chevron-down"
+                aria-hidden="true"></i></a>
     </header>
 
-    <nav class="sticky-nav">
+    <nav class="site-nav" aria-label="Primary">
         <ul>
             <li><a href="#about">About</a></li>
             <li><a href="#research">Research</a></li>
             <li><a href="#resources">Misc</a></li>
-            <li><a href="assets/Girgaonkar_CV.pdf" target="_blank" class="cv-btn">CV <i class="fas fa-download"></i></a>
-            </li>
+            <li><a href="assets/Girgaonkar_CV.pdf" target="_blank" rel="noopener" class="cv-btn">CV <i
+                        class="fas fa-download" aria-hidden="true"></i></a></li>
         </ul>
     </nav>
 
-    <main class="main-container">
-        <section id="about" class="content-section fade-in">
+    <main id="main">
+        <section id="about" class="reveal">
             <div class="about-grid">
                 <div class="about-text">
-                    <div class="pulsar-hint"><i class="fas fa-satellite-dish"></i> On this page you'll notice some
-                        flickering objects appear in the background, hover or click over them to see what they are and
-                        add them to your personal detected transient register. "Catch" them before they fade away!</div>
+                    <div class="hint" role="note">
+                        <i class="fas fa-satellite-dish" aria-hidden="true"></i>
+                        <span>Flickering objects will appear in the sky as you read. Hover or tap one to see what it is,
+                            then add it to your detected-transient register. Catch them before they fade!</span>
+                    </div>
                     <h2>About Me</h2>
                     <p>Hello! I'm <strong>Raghav</strong>, a Doctoral Candidate in the Department of Physics and
-                        Astronomy at the <a href="https://uwm.edu/" target="_blank">University of
+                        Astronomy at the <a href="https://uwm.edu/" target="_blank" rel="noopener">University of
                             Wisconsin-Milwaukee</a>.</p>
                     <p>My current research is in time-domain astronomy and focuses on the detection and analysis of
                         radio transients. Radio transients are objects that emit at radio wavelengths whose brightness
@@ -85,78 +1018,620 @@
                         in May 2021.</p>
                 </div>
                 <div class="about-image">
-                    <img src="images/raghav_2.png" alt="Raghav Girgaonkar" class="profile-photo">
+                    <img src="images/raghav_2.png" alt="Portrait of Raghav Girgaonkar" class="profile-photo"
+                        width="340" height="374" loading="lazy">
                 </div>
             </div>
         </section>
 
-        <section id="research" class="content-section fade-in">
+        <section id="research" class="reveal">
             <h2>My Research</h2>
             <p class="section-intro">Exploring the universe through cosmic fireworks.</p>
             <p>Using radio telescopes around the world, we detect and analyze radio transients to understand the
-                universe. As you explore my webpage, you may notice some flickering objects appear in the background.
-                These are how radio transients such as <a href="https://en.wikipedia.org/wiki/Pulsar"
-                    target="_blank">pulsars</a>, <a href="https://en.wikipedia.org/wiki/Supernova"
-                    target="_blank">supernovae</a>, <a href="https://en.wikipedia.org/wiki/Twinkling"
-                    target="_blank">rapid scintillators</a> and unknown exotic transient objects appear to radio
-                astronomers as they monitor the radio sky.
-                Hover or click
-                over them to see what they are and add them to your personal detected transient register.</p>
+                universe. The flickering objects in the background are how radio transients such as <a
+                    href="https://en.wikipedia.org/wiki/Pulsar" target="_blank" rel="noopener">pulsars</a>, <a
+                    href="https://en.wikipedia.org/wiki/Supernova" target="_blank" rel="noopener">supernovae</a>, <a
+                    href="https://en.wikipedia.org/wiki/Twinkling" target="_blank" rel="noopener">rapid
+                    scintillators</a> and unknown exotic transient objects appear to radio astronomers as they monitor
+                the radio sky.</p>
 
-            <p>Here's all what I have worked on so far:</p>
+            <p style="margin-top:2rem">Here's what I have worked on so far:</p>
 
             <div class="cards-grid">
-                <div class="card">
-                    <div class="card-icon"><i class="fas fa-broadcast-tower"></i></div>
+                <article class="card">
+                    <span class="tag">Current</span>
+                    <div class="card-icon"><i class="fas fa-broadcast-tower" aria-hidden="true"></i></div>
                     <h3>Radio Transients</h3>
                     <p>Current research exploring exotic radio phenomena.</p>
-                </div>
-                <div class="card">
-                    <div class="card-icon"><i class="fas fa-wave-square"></i></div>
+                </article>
+                <article class="card">
+                    <div class="card-icon"><i class="fas fa-wave-square" aria-hidden="true"></i></div>
                     <h3>Gravitational Wave Data Analysis</h3>
                     <p>Effectively detecting noise artifacts using Particle Swarm Optimization.</p>
-                </div>
-                <div class="card">
-                    <div class="card-icon"><i class="fas fa-satellite-dish"></i></div>
+                </article>
+                <article class="card">
+                    <div class="card-icon"><i class="fas fa-satellite-dish" aria-hidden="true"></i></div>
                     <h3>SETI</h3>
                     <p>Searching for signs of intelligent life beyond our Galaxy.</p>
-                </div>
-                <div class="card">
-                    <div class="card-icon"><i class="fas fa-star"></i></div>
+                </article>
+                <article class="card">
+                    <div class="card-icon"><i class="fas fa-star" aria-hidden="true"></i></div>
                     <h3>Pulsars</h3>
                     <p>Exploring space weather and haphazard behavior of neutron stars.</p>
-                </div>
+                </article>
             </div>
         </section>
 
-        <section id="resources" class="content-section fade-in">
+        <section id="resources" class="reveal">
             <h2>Miscellaneous</h2>
             <p class="section-intro">Beyond physics, here's what keeps me busy.</p>
 
             <div class="cards-grid">
                 <a href="https://www.youtube.com/watch?v=iOJbYuLwNcU&list=PLvM0-LHRME6jtOc47Hx8dpYo_aL9pw_Qt"
-                    target="_blank" class="card link-card">
-                    <div class="card-bg" style="background: linear-gradient(45deg, #ff000022, #00000000);"></div>
-                    <div class="card-icon"><i class="fas fa-music"></i></div>
+                    target="_blank" rel="noopener" class="card link-card">
+                    <div class="card-icon"><i class="fas fa-music" aria-hidden="true"></i></div>
                     <h3>My Music</h3>
                     <p>Check out my musical creations and covers.</p>
-                    <span class="card-arrow"><i class="fas fa-arrow-right"></i></span>
+                    <span class="card-arrow" aria-hidden="true"><i class="fas fa-arrow-right"></i></span>
                 </a>
-                <a href="https://www.instagram.com/fuji_rpg/" target="_blank" class="card link-card">
-                    <div class="card-bg" style="background: linear-gradient(45deg, #833ab422, #00000000);"></div>
-                    <div class="card-icon"><i class="fas fa-camera"></i></div>
+                <a href="https://www.instagram.com/fuji_rpg/" target="_blank" rel="noopener" class="card link-card">
+                    <div class="card-icon"><i class="fas fa-camera" aria-hidden="true"></i></div>
                     <h3>Photography</h3>
                     <p>Capturing moments and scenes that inspire me.</p>
-                    <span class="card-arrow"><i class="fas fa-arrow-right"></i></span>
+                    <span class="card-arrow" aria-hidden="true"><i class="fas fa-arrow-right"></i></span>
                 </a>
             </div>
         </section>
     </main>
 
     <footer>
-        <p>&copy; 2025 Raghav Girgaonkar</p>
+        <p>&copy; <span id="year">2025</span> Raghav Girgaonkar</p>
     </footer>
-    <script src="script.js"></script>
+
+    <!-- Shared detection panel -->
+    <div class="detect-panel" id="detect-panel" role="dialog" aria-label="Transient details" aria-hidden="true"></div>
+
+    <!-- Transient register -->
+    <aside class="ledger" id="ledger" aria-label="Detected transients">
+        <button class="ledger-toggle" id="ledger-toggle" aria-expanded="true" aria-controls="ledger-body">
+            <i class="fas fa-satellite-dish" aria-hidden="true"></i>
+            <span>Transients detected: <span class="count" id="ledger-count">0</span></span>
+            <i class="fas fa-chevron-down chev" aria-hidden="true"></i>
+        </button>
+        <div class="ledger-body" id="ledger-body">
+            <div class="ledger-stats" id="ledger-stats"></div>
+            <ol class="ledger-list" id="ledger-list" aria-live="polite"></ol>
+            <div class="ledger-foot">
+                <span id="ledger-best"></span>
+                <button type="button" id="ledger-clear">Clear</button>
+            </div>
+        </div>
+    </aside>
+
+    <script>
+        (() => {
+            'use strict';
+
+            const $ = (sel) => document.querySelector(sel);
+            const rand = (min, max) => Math.random() * (max - min) + min;
+            const randInt = (min, max) => Math.floor(rand(min, max + 1));
+            const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+            const pad = (n, w = 2) => String(n).padStart(w, '0');
+            const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const YEAR = new Date().getFullYear();
+
+            $('#year').textContent = YEAR;
+
+            /* ================= Starfield ================= */
+            const canvas = $('#starfield');
+            const ctx = canvas.getContext('2d');
+            let stars = [];
+
+            function resizeStars() {
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                canvas.width = innerWidth * dpr;
+                canvas.height = innerHeight * dpr;
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                const n = Math.round((innerWidth * innerHeight) / 4500);
+                stars = Array.from({ length: n }, () => ({
+                    x: Math.random() * innerWidth,
+                    y: Math.random() * innerHeight,
+                    r: Math.random() < 0.92 ? rand(0.3, 0.9) : rand(1, 1.6),
+                    a: rand(0.25, 0.9),
+                    speed: rand(0.4, 1.6),
+                    phase: rand(0, Math.PI * 2),
+                    depth: rand(0.02, 0.12)
+                }));
+                drawStars(0);
+            }
+
+            function drawStars(t) {
+                ctx.clearRect(0, 0, innerWidth, innerHeight);
+                const sy = scrollY;
+                for (const s of stars) {
+                    const tw = reducedMotion ? 1 : 0.6 + 0.4 * Math.sin(t / 1000 * s.speed + s.phase);
+                    let y = (s.y - sy * s.depth) % innerHeight;
+                    if (y < 0) y += innerHeight;
+                    ctx.globalAlpha = s.a * tw;
+                    ctx.fillStyle = '#fff';
+                    ctx.beginPath();
+                    ctx.arc(s.x, y, s.r, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.globalAlpha = 1;
+            }
+
+            let lastFrame = 0;
+            function starLoop(t) {
+                if (t - lastFrame > 33) { drawStars(t); lastFrame = t; } // ~30fps is plenty
+                requestAnimationFrame(starLoop);
+            }
+
+            resizeStars();
+            addEventListener('resize', () => { clearTimeout(resizeStars._t); resizeStars._t = setTimeout(resizeStars, 150); });
+            if (reducedMotion) addEventListener('scroll', () => drawStars(0), { passive: true });
+            else requestAnimationFrame(starLoop);
+
+            /* ================= Nav: active section + reveal ================= */
+            const navLinks = [...document.querySelectorAll('.site-nav a[href^="#"]')];
+            const sectionObserver = new IntersectionObserver((entries) => {
+                entries.forEach((e) => {
+                    if (e.isIntersecting) {
+                        navLinks.forEach((a) => a.setAttribute('aria-current', a.getAttribute('href') === '#' + e.target.id ? 'true' : 'false'));
+                    }
+                });
+            }, { rootMargin: '-45% 0px -50% 0px' });
+            document.querySelectorAll('main section').forEach((s) => sectionObserver.observe(s));
+
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach((e) => {
+                    if (e.isIntersecting) { e.target.classList.add('visible'); revealObserver.unobserve(e.target); }
+                });
+            }, { threshold: 0.08 });
+            document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+            // Card spotlight follows the cursor
+            document.querySelectorAll('.card').forEach((card) => {
+                card.addEventListener('pointermove', (e) => {
+                    const r = card.getBoundingClientRect();
+                    card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+                    card.style.setProperty('--my', `${e.clientY - r.top}px`);
+                });
+            });
+
+            /* ================= Transient catalogue ================= */
+            const coord = () => {
+                const dec = randInt(0, 89);
+                return `J${pad(randInt(0, 23))}${pad(randInt(0, 59))}${Math.random() < 0.5 ? '+' : '-'}${pad(dec)}${pad(randInt(0, 59))}`;
+            };
+            const snLetters = () => String.fromCharCode(97 + randInt(0, 25)) + String.fromCharCode(97 + randInt(0, 25));
+
+            const TYPES = {
+                pulsar: {
+                    label: 'Pulsar', weight: 3, life: 14000,
+                    make(el) {
+                        // Mix of millisecond pulsars and "normal" pulsars
+                        const msp = Math.random() < 0.3;
+                        const periodS = msp ? rand(0.0015, 0.01) : rand(0.25, 2.0);
+                        // Animation can't blink at 2ms, so clamp the visual period
+                        el.style.setProperty('--period', `${Math.max(periodS, 0.35).toFixed(3)}s`);
+                        const name = 'PSR ' + coord();
+                        const period = periodS < 1 ? `${(periodS * 1000).toFixed(2)} ms` : `${periodS.toFixed(4)} s`;
+                        return {
+                            name,
+                            fields: { Period: period, DM: `${rand(3, 600).toFixed(1)} pc/cm³` }
+                        };
+                    }
+                },
+                supernova: {
+                    label: 'Supernova', weight: 2, life: 11000,
+                    make() {
+                        return {
+                            name: `SN ${YEAR}${snLetters()}`,
+                            fields: { Host: `${coord()}`, Type: pick(['Ia', 'Ib', 'Ic', 'II-P', 'IIn']), z: rand(0.002, 0.08).toFixed(4) }
+                        };
+                    }
+                },
+                scintillator: {
+                    label: 'Rapid Scintillator', short: 'Scint.', weight: 2, life: 13000,
+                    make(el) {
+                        const p = rand(0.15, 0.6);
+                        el.style.setProperty('--period', `${p.toFixed(2)}s`);
+                        return { name: coord(), fields: { Timescale: `${(p * 1000).toFixed(0)} ms`, Modulation: `${rand(20, 90).toFixed(0)} %` } };
+                    }
+                },
+                unknown: {
+                    label: 'Unknown', weight: 1, life: 10000,
+                    make() {
+                        return { name: `UNK ${coord()}`, fields: { Pattern: pick(['Chaotic', 'Quasi-periodic', 'Bursty', 'Unclassifiable']) }, note: 'Follow-up observations requested.' };
+                    }
+                },
+                cosmic: {
+                    label: 'Cosmic Ray', short: 'C. ray', weight: 2, life: 6000,
+                    make(el) {
+                        let angle = randInt(20, 70);
+                        if (Math.random() < 0.5) angle += 90;
+                        el.style.setProperty('--rot', `${angle}deg`);
+                        return { name: `CR-${Date.now().toString(36).slice(-5).toUpperCase()}`, fields: { Energy: `10^${rand(15, 20).toFixed(1)} eV` }, note: 'Not astrophysical, but it counts!' };
+                    }
+                },
+                // Reward: only spawns once all five base types have been caught
+                frb: {
+                    label: 'Fast Radio Burst', short: 'FRB', weight: 2, life: 5000, locked: true,
+                    make() {
+                        const d = new Date();
+                        const name = `FRB ${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}${String.fromCharCode(65 + randInt(0, 25))}`;
+                        return {
+                            name,
+                            fields: { DM: `${rand(300, 2500).toFixed(1)} pc/cm³`, Width: `${rand(0.3, 8).toFixed(2)} ms`, Fluence: `${rand(0.5, 60).toFixed(1)} Jy ms` },
+                            note: 'Rare extragalactic burst. Blink and you miss it!'
+                        };
+                    }
+                }
+            };
+
+            const typeKeys = Object.keys(TYPES);
+            const baseKeys = typeKeys.filter((k) => !TYPES[k].locked);
+            function pickType() {
+                const pool = typeKeys.filter((k) => !TYPES[k].locked || state.unlocked);
+                let r = Math.random() * pool.reduce((s, k) => s + TYPES[k].weight, 0);
+                for (const k of pool) { r -= TYPES[k].weight; if (r <= 0) return k; }
+                return pool[0];
+            }
+
+            /* ================= Ledger (persisted) ================= */
+            const STORE_KEY = 'transient-register-v1';
+            const MAX_ROWS = 60;
+            const ledgerEl = $('#ledger');
+            const toggleEl = $('#ledger-toggle');
+            const countEl = $('#ledger-count');
+            const listEl = $('#ledger-list');
+            const statsEl = $('#ledger-stats');
+            const bestEl = $('#ledger-best');
+
+            const blankState = () => ({ total: 0, counts: Object.fromEntries(typeKeys.map((k) => [k, 0])), rows: [], collapsed: null, unlocked: false });
+            let state = blankState();
+            try {
+                const saved = JSON.parse(localStorage.getItem(STORE_KEY));
+                if (saved && typeof saved.total === 'number') state = { ...blankState(), ...saved, counts: { ...blankState().counts, ...saved.counts } };
+            } catch (_) { /* storage unavailable: start fresh */ }
+
+            const save = () => { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (_) { } };
+
+            function setCollapsed(c) {
+                ledgerEl.classList.toggle('collapsed', c);
+                toggleEl.setAttribute('aria-expanded', String(!c));
+            }
+            // Default: collapsed on phones (so it doesn't cover content), open on desktop
+            setCollapsed(state.collapsed ?? innerWidth < 560);
+            toggleEl.addEventListener('click', () => {
+                state.collapsed = !ledgerEl.classList.contains('collapsed');
+                setCollapsed(state.collapsed);
+                save();
+            });
+
+            $('#ledger-clear').addEventListener('click', () => {
+                if (!state.total || confirm('Clear your transient register?')) {
+                    const collapsed = state.collapsed;
+                    state = blankState();
+                    state.collapsed = collapsed;
+                    save();
+                    renderLedger();
+                }
+            });
+
+            const timeAgo = (t) => {
+                const s = Math.round((Date.now() - t) / 1000);
+                if (s < 60) return 'now';
+                if (s < 3600) return `${Math.floor(s / 60)}m`;
+                if (s < 86400) return `${Math.floor(s / 3600)}h`;
+                return `${Math.floor(s / 86400)}d`;
+            };
+
+            function rowEl(r) {
+                const li = document.createElement('li');
+                li.className = `c-${r.type}`;
+                const t = document.createElement('span'); t.className = 'lt'; t.textContent = TYPES[r.type].label;
+                const time = document.createElement('span'); time.className = 'ltime'; time.textContent = timeAgo(r.t); time.dataset.t = r.t;
+                const n = document.createElement('span'); n.className = 'ln'; n.textContent = r.name;
+                li.append(t, time, n);
+                return li;
+            }
+
+            function renderStats() {
+                const shown = state.unlocked ? typeKeys : baseKeys;
+                statsEl.style.gridTemplateColumns = `repeat(${shown.length}, 1fr)`;
+                statsEl.replaceChildren(...shown.map((k) => {
+                    const d = document.createElement('div');
+                    d.className = `c-${k}`;
+                    const b = document.createElement('b'); b.textContent = state.counts[k];
+                    d.append(b, TYPES[k].short || TYPES[k].label);
+                    return d;
+                }));
+                countEl.textContent = state.total;
+                const kinds = baseKeys.filter((k) => state.counts[k] > 0).length;
+                bestEl.textContent = state.unlocked ? '★ Full catalogue · FRBs unlocked' : `${kinds}/${baseKeys.length} types found`;
+            }
+
+            /* ---- Reward: sky event + unlock FRBs ---- */
+            function checkUnlock() {
+                if (state.unlocked || !baseKeys.every((k) => state.counts[k] > 0)) return;
+                state.unlocked = true;
+                save();
+                renderStats();
+                skyEvent();
+                showToast('★ Full catalogue!', 'All five transient types caught. A new, rare signal has been unlocked: watch for Fast Radio Bursts.');
+            }
+
+            function showToast(title, body) {
+                const t = document.createElement('div');
+                t.className = 'toast';
+                t.setAttribute('role', 'status');
+                const h = document.createElement('strong'); h.textContent = title;
+                const p = document.createElement('p'); p.textContent = body;
+                t.append(h, p);
+                document.body.appendChild(t);
+                requestAnimationFrame(() => t.classList.add('show'));
+                setTimeout(() => { t.classList.remove('show'); setTimeout(() => t.remove(), 600); }, 7000);
+            }
+
+            function skyEvent() {
+                const aurora = document.createElement('div');
+                aurora.className = 'aurora';
+                document.body.appendChild(aurora);
+                setTimeout(() => aurora.remove(), 7000);
+                if (reducedMotion) return;
+
+                const cv = document.createElement('canvas');
+                cv.className = 'meteor-canvas';
+                const dpr = Math.min(devicePixelRatio || 1, 2);
+                cv.width = innerWidth * dpr; cv.height = innerHeight * dpr;
+                const c = cv.getContext('2d');
+                c.setTransform(dpr, 0, 0, dpr, 0, 0);
+                document.body.appendChild(cv);
+
+                const colors = ['#ffffff', '#a5f3fc', '#d8b4fe', '#ffaa80', '#58a6ff'];
+                const DURATION = 4500;
+                const meteors = Array.from({ length: 70 }, () => ({
+                    x: rand(-0.2, 1.1) * innerWidth,
+                    y: rand(-0.4, 0.3) * innerHeight,
+                    v: rand(0.7, 1.5),
+                    len: rand(60, 180),
+                    delay: rand(0, DURATION - 1200),
+                    color: pick(colors)
+                }));
+                const ang = Math.PI * 0.3, dx = Math.cos(ang), dy = Math.sin(ang);
+                const start = performance.now();
+                (function frame(now) {
+                    const el = now - start;
+                    c.clearRect(0, 0, innerWidth, innerHeight);
+                    for (const m of meteors) {
+                        const t = el - m.delay;
+                        if (t < 0 || t > 1200) continue;
+                        const d = t * m.v;
+                        const hx = m.x + dx * d, hy = m.y + dy * d;
+                        const g = c.createLinearGradient(hx, hy, hx - dx * m.len, hy - dy * m.len);
+                        const a = 1 - t / 1200;
+                        g.addColorStop(0, m.color);
+                        g.addColorStop(1, 'transparent');
+                        c.globalAlpha = a;
+                        c.strokeStyle = g;
+                        c.lineWidth = 1.6;
+                        c.beginPath(); c.moveTo(hx, hy); c.lineTo(hx - dx * m.len, hy - dy * m.len); c.stroke();
+                    }
+                    c.globalAlpha = 1;
+                    if (el < DURATION) requestAnimationFrame(frame); else cv.remove();
+                })(start);
+            }
+
+            function renderLedger() {
+                renderStats();
+                if (!state.rows.length) {
+                    const li = document.createElement('li');
+                    li.className = 'ledger-empty';
+                    li.textContent = 'No detections yet. Keep an eye on the sky…';
+                    listEl.replaceChildren(li);
+                } else {
+                    listEl.replaceChildren(...state.rows.map(rowEl));
+                }
+            }
+
+            function addToLedger(type, name) {
+                state.total++;
+                state.counts[type]++;
+                const row = { type, name, t: Date.now() };
+                state.rows.unshift(row);
+                if (state.rows.length > MAX_ROWS) state.rows.length = MAX_ROWS;
+                save();
+
+                renderStats();
+                listEl.querySelector('.ledger-empty')?.remove();
+                listEl.prepend(rowEl(row));
+                while (listEl.children.length > MAX_ROWS) listEl.lastElementChild.remove();
+                listEl.scrollTop = 0;
+
+                countEl.classList.remove('bump');
+                void countEl.offsetWidth; // restart animation
+                countEl.classList.add('bump');
+                checkUnlock();
+            }
+
+            renderLedger();
+            setInterval(() => listEl.querySelectorAll('.ltime').forEach((el) => { el.textContent = timeAgo(+el.dataset.t); }), 30000);
+
+            /* ================= Transients ================= */
+            const layer = $('#transient-layer');
+            const panel = $('#detect-panel');
+            const live = new Set();
+            let activeT = null;       // transient whose panel is open
+            let pinned = false;       // opened by click/tap (stays until dismissed)
+            let hideTimer = null;
+            const MAX_LIVE = 3;
+
+            function spawn() {
+                if (document.hidden || live.size >= MAX_LIVE) return;
+
+                const key = pickType();
+                const def = TYPES[key];
+                const el = document.createElement('button');
+                el.type = 'button';
+                el.className = `transient t-${key}`;
+                el.setAttribute('aria-label', `Unidentified flickering object`);
+                const core = document.createElement('span');
+                core.className = 'core';
+                el.appendChild(core);
+
+                // Spawn somewhere in the *current* viewport, so visitors actually see it
+                const navH = 70, margin = 40;
+                const x = rand(margin, innerWidth - margin);
+                const y = scrollY + rand(navH + margin, innerHeight - margin);
+                el.style.left = `${x}px`;
+                el.style.top = `${y}px`;
+
+                const info = def.make(el);
+                const t = { el, key, def, info, life: def.life, total: def.life, caught: false };
+                el._t = t;
+                live.add(t);
+                layer.appendChild(el);
+
+                el.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && !pinned) openPanel(t); });
+                el.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse' && !pinned) scheduleHide(); });
+                el.addEventListener('focus', () => { if (!pinned) openPanel(t); });
+                el.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    if (activeT === t && pinned) { closePanel(); return; }
+                    openPanel(t);
+                    pinned = true;
+                });
+            }
+
+            function remove(t) {
+                live.delete(t);
+                if (activeT === t) closePanel();
+                t.el.classList.add('fading');
+                setTimeout(() => t.el.remove(), 650);
+            }
+
+            // Lifetime ticks; the transient under inspection is frozen so it can't vanish mid-read
+            let lastTick = performance.now();
+            setInterval(() => {
+                const now = performance.now();
+                const dt = now - lastTick;
+                lastTick = now;
+                if (document.hidden) return;
+                for (const t of live) {
+                    if (t === activeT || t.caught) continue;
+                    t.life -= dt;
+                    if (t.life <= 0) remove(t);
+                }
+                if (activeT) updateLifeBar();
+            }, 200);
+
+            function panelHTML(t) {
+                // Build with DOM APIs (no innerHTML with generated strings)
+                const frag = document.createDocumentFragment();
+                const head = document.createElement('div');
+                head.className = 'dp-type';
+                head.textContent = t.caught ? `${t.def.label} · logged` : `New ${t.def.label} detected`;
+                const dl = document.createElement('dl');
+                const add = (k, v) => {
+                    const dt = document.createElement('dt'); dt.textContent = k;
+                    const dd = document.createElement('dd'); dd.textContent = v;
+                    dl.append(dt, dd);
+                };
+                add('Name', t.info.name);
+                Object.entries(t.info.fields).forEach(([k, v]) => add(k, v));
+                frag.append(head, dl);
+                if (t.info.note) {
+                    const n = document.createElement('p'); n.className = 'dp-note'; n.textContent = t.info.note;
+                    frag.append(n);
+                }
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.textContent = t.caught ? 'Added ✓' : 'Add to register +';
+                btn.disabled = t.caught;
+                btn.addEventListener('click', (e) => { e.stopPropagation(); catchIt(t); });
+                const life = document.createElement('div');
+                life.className = 'detect-life';
+                life.title = 'Signal remaining';
+                life.appendChild(document.createElement('span'));
+                frag.append(btn, life);
+                return frag;
+            }
+
+            function openPanel(t) {
+                clearTimeout(hideTimer);
+                if (activeT && activeT !== t) activeT.el.classList.remove('active');
+                activeT = t;
+                pinned = false;
+                t.el.classList.add('active');
+                t.el.setAttribute('aria-label', `${t.def.label} ${t.info.name}`);
+                panel.className = `detect-panel c-${t.key}`;
+                panel.replaceChildren(panelHTML(t));
+                updateLifeBar();
+                positionPanel();
+                panel.setAttribute('aria-hidden', 'false');
+                requestAnimationFrame(() => panel.classList.add('open'));
+            }
+
+            function closePanel() {
+                clearTimeout(hideTimer);
+                if (activeT) activeT.el.classList.remove('active');
+                activeT = null;
+                pinned = false;
+                panel.classList.remove('open');
+                panel.setAttribute('aria-hidden', 'true');
+            }
+
+            function scheduleHide() {
+                clearTimeout(hideTimer);
+                hideTimer = setTimeout(closePanel, 450);
+            }
+
+            function updateLifeBar() {
+                const bar = panel.querySelector('.detect-life span');
+                if (bar && activeT) bar.style.transform = `scaleX(${Math.max(activeT.life / activeT.total, 0)})`;
+            }
+
+            function positionPanel() {
+                if (!activeT) return;
+                const r = activeT.el.getBoundingClientRect();
+                const pw = panel.offsetWidth, ph = panel.offsetHeight, gap = 10, edge = 10;
+                let left = r.left + r.width / 2 - pw / 2;
+                left = Math.min(Math.max(left, edge), innerWidth - pw - edge);
+                // Prefer above; flip below if it would hit the sticky nav
+                let top = r.top - ph - gap;
+                if (top < 70) top = r.bottom + gap;
+                top = Math.min(top, innerHeight - ph - edge);
+                panel.style.left = `${left}px`;
+                panel.style.top = `${top}px`;
+            }
+
+            function catchIt(t) {
+                if (t.caught) return;
+                t.caught = true;
+                addToLedger(t.key, t.info.name);
+                t.el.classList.add('caught');
+                panel.replaceChildren(panelHTML(t));
+                setTimeout(() => { closePanel(); remove(t); }, 900);
+            }
+
+            panel.addEventListener('pointerenter', () => clearTimeout(hideTimer));
+            panel.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse' && !pinned) scheduleHide(); });
+            panel.addEventListener('click', (e) => e.stopPropagation());
+            document.addEventListener('click', () => { if (activeT) closePanel(); });
+            document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && activeT) { const el = activeT.el; closePanel(); el.focus(); } });
+            addEventListener('scroll', () => { if (activeT) requestAnimationFrame(positionPanel); }, { passive: true });
+            addEventListener('resize', () => { if (activeT) positionPanel(); });
+
+            // Spawn loop with a little jitter so it doesn't feel mechanical
+            function loop() {
+                spawn();
+                setTimeout(loop, rand(5500, 9500));
+            }
+            setTimeout(loop, 1500);
+        })();
+    </script>
 </body>
 
 </html>
